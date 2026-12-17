@@ -10,8 +10,6 @@
  *          > downrank it
 */
 
-#define STRINGS_IMPLEMENTATION
-
 #include "game.h"
 
 Game game = {0};

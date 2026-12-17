@@ -13,7 +13,8 @@
 #include <unistd.h>
 
 #include "dynamic_arrays.h"
-#include "strings.h"
+#include "my_strings.h"
+#include "rng.h"
 
 /// General Macros
 #define DEBUG true
@@ -24,8 +25,6 @@ typedef struct Room Room;
 typedef struct Entity Entity;
 
 /// Structs definitions
-
-typedef struct { uint64_t state[4]; } RNG;
 
 typedef struct
 {
@@ -564,11 +563,6 @@ void advance_all_timers(float dt);
 V2i direction_vector(Direction dir);
 
 // rng.c
-void rng_init(RNG *rng, uint64_t seed);
-uint64_t rng_generate(RNG *rng);
-int64_t rng_range(RNG *rng, int64_t begin, int64_t end);
-double rng_generate_double(RNG *rng);
-bool rng_bernoulli(RNG *rng, double p);
 void shuffle_indices(size_t *indices, size_t count, RNG *rng);
 
 #define ROOMS_RNG    (&game.data.rooms_rng)

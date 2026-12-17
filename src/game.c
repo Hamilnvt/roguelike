@@ -1,3 +1,4 @@
+#define MY_STRINGS_IMPLEMENTATION
 #include "game.h"
 
 int read_key()

@@ -18,7 +18,7 @@
             (da_ptr)->capacity = count;                                   \
             (da_ptr)->items = malloc(count * sizeof((da_ptr)->items[0])); \
             if (!(da_ptr)->items) goto fail;                              \
-            da_foreach (*(da_ptr), __typeof__((da_ptr)->items[0]), _item) \
+            da_foreach (*(da_ptr), _item)                                 \
                 if (!load_da_item_fn(file, _item)) goto fail;             \
         }                                                                 \
     } while (0)

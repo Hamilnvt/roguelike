@@ -79,7 +79,7 @@ Stats entity_calculate_base_stats(Entity *e)
 Stats entity_calculate_extra_stats(Entity *e)
 {
     Stats stats = {0};
-    da_foreach (e->equipment, EquipmentSlot, slot) {
+    da_foreach (e->equipment, slot) {
         if (!slot->occupied) continue;
         stats = stats_sum(stats, slot->item.stats);     
     }
@@ -309,7 +309,7 @@ void entity_add_effect(Entity *entity, Effect effect) { da_push(&entity->effects
 
 EntityStatus entity_apply_effects(Entity *entity)
 {
-    da_foreach (entity->effects, Effect, effect) {
+    da_foreach (entity->effects, effect) {
         EffectDefinition *effect_definition = get_effect(effect->type);
         log_this("Applying '%s' to %s", effect_definition->name, entity->name);
         effect_definition->action(effect, entity);
@@ -403,7 +403,7 @@ void entity_interact_with_entities(Entity *entity, EntitiesIds *entities)
 {
     if (entity_apply_effects(entity) == ESTATUS_DEAD) return;
 
-    da_foreach (*entities, uint64_t, id) {
+    da_foreach (*entities, id) {
         Entity *other = get_entity_by_id(CURRENT_ROOM, *id);
         if (!other || entity_is_dead(other)) continue;
 
@@ -447,7 +447,7 @@ void player_interact_with_entities(EntitiesIds *entities)
 {
     if (player_apply_effects() == ESTATUS_DEAD) return;
 
-    da_foreach (*entities, uint64_t, id) {
+    da_foreach (*entities, id) {
         Entity *entity = get_entity_by_id(CURRENT_ROOM, *id);
         if (!entity || entity_is_dead(entity)) continue;
 
@@ -572,7 +572,7 @@ void check_player_look_direction(void)
 
 void player_equip_all(void)
 {
-    da_foreach (PLAYER->equipment, EquipmentSlot, slot) {
+    da_foreach (PLAYER->equipment, slot) {
         if (slot->occupied) continue;
         size_t i = 0;
         while (i < PLAYER->inventory.count) {

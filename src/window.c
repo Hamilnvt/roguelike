@@ -306,7 +306,7 @@ void show_entity_info(Entity *e)
     if (da_is_empty(&e->effects)) {
         waddstr(win_right.win, "none");
     } else {
-        da_foreach(e->effects, Effect, effect) {
+        da_foreach(e->effects, effect) {
             EffectDefinition *effect_definition = get_effect(effect->type);
             mvwprintw(win_right.win, line++, 1, "- %s", effect_definition->name);
         }
@@ -316,7 +316,7 @@ void show_entity_info(Entity *e)
     if (da_is_empty(&e->equipment)) {
         waddstr(win_right.win, "none");
     } else {
-        da_foreach(e->equipment, EquipmentSlot, slot) {
+        da_foreach(e->equipment, slot) {
             mvwprintw(win_right.win, line++, 1, "- %s (%s)", equipment_type_to_string(slot->type),
                     slot->occupied ? slot->item.name : "empty");
         }
@@ -329,7 +329,7 @@ void show_entity_info(Entity *e)
         if (da_is_empty(&e->inventory)) {
             waddstr(win_right.win, "empty");
         } else {
-            da_foreach(e->inventory, Item, item) {
+            da_foreach(e->inventory, item) {
                 mvwprintw(win_right.win, line++, 1, "- %s ", item->name);
                 switch (item->kind)
                 {

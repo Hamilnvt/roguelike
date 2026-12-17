@@ -14,7 +14,7 @@ void advance_save_timer(float dt)
 
 void advance_movement_timers(float dt)
 {
-    da_foreach (CURRENT_ROOM->entities, Entity, e) {
+    da_foreach (CURRENT_ROOM->entities, e) {
         e->movement_timer -= dt;
         if (e->movement_timer <= 0) {
             entity_move(e);
