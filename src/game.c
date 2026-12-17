@@ -1,4 +1,5 @@
 #define MY_STRINGS_IMPLEMENTATION
+#define RNG_IMPLEMENTATION
 #include "game.h"
 
 int read_key()

@@ -129,7 +129,7 @@ Entity make_entity_random_at(size_t x, size_t y)
         .direction = rng_generate(ENTITIES_RNG) % __directions_count,
         .rank      = rng_generate(ENTITIES_RNG) % __entity_ranks_count,
     };
-    e.level = rng_range(ENTITIES_RNG, (PLAYER->level/2)*(e.rank+1), 3*(PLAYER->level/2)*(e.rank+1)) + 1;
+    e.level = rng_generate_in_range(ENTITIES_RNG, (PLAYER->level/2)*(e.rank+1), 3*(PLAYER->level/2)*(e.rank+1)) + 1;
 
     size_t items_count = rng_generate(ENTITIES_RNG) % (e.rank+1);
     for (size_t i = 0; i < items_count; i++) {
@@ -142,11 +142,11 @@ Entity make_entity_random_at(size_t x, size_t y)
     }
 
     e.base_stats = entity_calculate_base_stats(&e);
-    e.base_stats.attack   += rng_range(ENTITIES_RNG, -1 * e.base_stats.attack   / 2,   e.base_stats.attack / 2);
-    e.base_stats.accuracy += rng_range(ENTITIES_RNG, -1 * e.base_stats.accuracy / 2, e.base_stats.accuracy / 2);
-    e.base_stats.health   += rng_range(ENTITIES_RNG, -1 * e.base_stats.health   / 2,   e.base_stats.health / 2);
-    e.base_stats.defense  += rng_range(ENTITIES_RNG, -1 * e.base_stats.defense  / 2,  e.base_stats.defense / 2);
-    e.base_stats.agility  += rng_range(ENTITIES_RNG, -1 * e.base_stats.agility  / 2,  e.base_stats.agility / 2);
+    e.base_stats.attack   += rng_generate_in_range(ENTITIES_RNG, -1 * e.base_stats.attack   / 2,   e.base_stats.attack / 2);
+    e.base_stats.accuracy += rng_generate_in_range(ENTITIES_RNG, -1 * e.base_stats.accuracy / 2, e.base_stats.accuracy / 2);
+    e.base_stats.health   += rng_generate_in_range(ENTITIES_RNG, -1 * e.base_stats.health   / 2,   e.base_stats.health / 2);
+    e.base_stats.defense  += rng_generate_in_range(ENTITIES_RNG, -1 * e.base_stats.defense  / 2,  e.base_stats.defense / 2);
+    e.base_stats.agility  += rng_generate_in_range(ENTITIES_RNG, -1 * e.base_stats.agility  / 2,  e.base_stats.agility / 2);
 
     e.extra_stats = entity_calculate_extra_stats(&e);
     e.current_health = e.base_stats.health + e.extra_stats.health;

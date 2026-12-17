@@ -234,8 +234,8 @@ void spawn_random_item(Room *room)
 Room *generate_room(void) // TODO: add a from Room to ensure that there is one door
                       //       that leads to the previous room (except for the initial room)
 {
-    const size_t width  = rng_range(ROOMS_RNG, main_width  / 2, main_width  * 2);
-    const size_t height = rng_range(ROOMS_RNG, main_height / 2, main_height * 2);
+    const size_t width  = rng_generate_in_range(ROOMS_RNG, main_width  / 2, main_width  * 2);
+    const size_t height = rng_generate_in_range(ROOMS_RNG, main_height / 2, main_height * 2);
     Room room = {
         .width = width,
         .height = height,

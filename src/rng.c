@@ -1,8 +1,5 @@
 #include "game.h"
 
-#define RNG_IMPLEMENTATION
-#include "rng.h"
-
 void shuffle_indices(size_t *indices, size_t count, RNG *rng)
 {
     size_t tmp;
